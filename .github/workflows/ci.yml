@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tmux
+        run: sudo apt-get update && sudo apt-get install -y tmux
+      - name: Check POSIX shell syntax
+        run: |
+          for script in tmux-agent-inbox.tmux scripts/*.sh hooks/*.sh tests/*.sh; do
+            /bin/sh -n "$script"
+          done
+      - name: Run tests
+        run: ./tests/run.sh
